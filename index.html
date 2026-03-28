@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Shee ❤️</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{
+  background: linear-gradient(135deg,#ff758c,#ff7eb3,#ffb199);
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:white;
+}
+.container{width:95%;max-width:750px;text-align:center}
+
+h1{font-size:2.2rem;margin-bottom:10px;animation:fadeIn 2s}
+.subtitle{margin-bottom:20px}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+  gap:12px;
+}
+
+button{
+  padding:14px;
+  border:none;
+  border-radius:20px;
+  background:white;
+  color:#ff4e73;
+  font-weight:bold;
+  cursor:pointer;
+  transition:0.3s;
+}
+button:hover{transform:scale(1.1)}
+
+.message-box{
+  margin-top:20px;
+  padding:18px;
+  border-radius:20px;
+  background:rgba(255,255,255,0.15);
+  backdrop-filter:blur(10px);
+  opacity:0;
+  transform:translateY(20px);
+  transition:0.6s;
+}
+.show{opacity:1;transform:translateY(0)}
+
+video{
+  width:100%;
+  border-radius:15px;
+  margin-top:15px;
+}
+
+.hearts{
+  position:fixed;
+  width:100%;
+  height:100%;
+  top:0;left:0;
+  pointer-events:none;
+}
+
+.heart{
+  position:absolute;
+  animation:floatUp 5s linear infinite;
+}
+
+@keyframes floatUp{
+  0%{transform:translateY(100vh);opacity:1}
+  100%{transform:translateY(-10vh);opacity:0}
+}
+
+.popupLove{
+  position:fixed;
+  color:white;
+  font-size:20px;
+  animation:pop 3s ease forwards;
+}
+
+@keyframes pop{
+  0%{opacity:0;transform:scale(0.5)}
+  50%{opacity:1;transform:scale(1.2)}
+  100%{opacity:0;transform:scale(1)}
+}
+
+@keyframes fadeIn{
+  from{opacity:0}
+  to{opacity:1}
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <h2>... MG SPENCE❤️😘💖 ...</h2>
+
+  <h1>Hey Shee ❤️</h1>
+  <div class="subtitle">Every click reveals how much I love you😉😘 💖</div>
+
+  <div class="grid">
+    <button onclick="showMsg('Shee, unakuanga my...😘❤️')">Why You</button>
+    <button onclick="showMsg('Every moment with you Shee feels magical ✨')">Moments</button>
+    <button onclick="showMsg('Shee, I would choose you again and again 😍')">Forever</button>
+    <button onclick="showMsg('You make my heart smile Shee 😊')">My Happiness</button>
+    <button onclick="showMsg('Happy Sunday Shee 💖 May your day shine like you ☀️')">Sunday Wish</button>
+    <button onclick="alertLove()">Love You</button>
+    <button onclick="showMsg('I miss you so much Shee 🥺')">Miss You</button>
+    <button onclick="showMsg('You are my....❤️ & Goodninght & Sweet Dreams😍💖')">Everything</button>
+    <button onclick="showVideo()">Our Memory 🎥</button>
+    <button onclick="showMsg('Cannot play because hujanitumia a video recently😉😅😂😂...send me one🙃🥹😉😂')">Our Memory Error</button>
+
+    <button onclick="finalSurprise()">Final Surprise 💥</button>
+  </div>
+
+  <div id="box" class="message-box"></div>
+
+  <video id="video" controls style="display:none">
+    <source src="meandyoun.mp4" type="video/mp4">
+  </video>
+</div>
+
+<div class="hearts" id="hearts"></div>
+
+<script>
+function showMsg(text){
+  let box=document.getElementById('box');
+  box.innerHTML=text;
+  box.classList.add('show');
+  hearts();
+}
+
+function alertLove(){
+  alert('A LOT❤️ 😘');
+  hearts();
+}
+
+function showVideo(){
+  document.getElementById('video').style.display='block';
+  hearts();
+}
+
+function hearts(){
+  let c=document.getElementById('hearts');
+  for(let i=0;i<10;i++){
+    let h=document.createElement('div');
+    h.className='heart';
+    h.innerHTML='❤️';
+    h.style.left=Math.random()*100+'%';
+    h.style.fontSize=(Math.random()*20+15)+'px';
+    c.appendChild(h);
+    setTimeout(()=>h.remove(),5000);
+  }
+}
+
+function finalSurprise(){
+  for(let i=0;i<30;i++){
+    let p=document.createElement('div');
+    p.className='popupLove';
+    p.innerHTML='I Love You Shee ❤️';
+    p.style.left=Math.random()*100+'%';
+    p.style.top=Math.random()*100+'%';
+    document.body.appendChild(p);
+    setTimeout(()=>p.remove(),3000);
+  }
+  hearts();
+}
+</script>
+
+</body>
+</html>
