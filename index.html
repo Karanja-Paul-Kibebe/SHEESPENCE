@@ -104,15 +104,19 @@ video{
     <button onclick="showMsg('Every moment with you Shee feels magical ✨')">Moments</button>
     <button onclick="showMsg('Shee, I would choose you again and again 😍')">Forever</button>
     <button onclick="showMsg('You make my heart smile Shee 😊')">My Happiness</button>
-    <button onclick="showMsg('Happy Sunday Shee 💖 May your day shine like you ☀️')">Sunday Wish</button>
+    <button onclick="showMsg('Happy Palm Sunday Shee 💖 May your day shine like you ☀️')">Sunday Wish</button>
     <button onclick="alertLove()">Love You</button>
     <button onclick="showMsg('I miss you so much Shee 🥺')">Miss You</button>
     <button onclick="showMsg('You are my....❤️ & Goodninght & Sweet Dreams😍💖')">Everything</button>
     <button onclick="showVideo()">Our Memory 🎥</button>
     <button onclick="showMsg('Cannot play because hujanitumia a video recently😉😅😂😂...send me one🙃🥹😉😂')">Our Memory Error</button>
 
-    <button onclick="finalSurprise()">Final Surprise 💥</button>
-  </div>
+    <button onclick="finalSurprise()">Final Surprise 💥</button> <br><br>
+        <button onclick="thanks()">Thanks for loving it...You made my Day too 💥</button>
+            <button onclick="alertlLove()">Say Hi</button>
+
+
+  </div> 
 
   <div id="box" class="message-box"></div>
 
@@ -135,6 +139,11 @@ function alertLove(){
   alert('A LOT❤️ 😘');
   hearts();
 }
+function alertlLove(){
+  alert('OF COURSE YOU WILL SAY HI SO HI TOO😂😂...NA UNITUMIE PIC LEO❤️😘');
+  hearts();
+}
+
 
 function showVideo(){
   document.getElementById('video').style.display='block';
@@ -166,6 +175,19 @@ function finalSurprise(){
   }
   hearts();
 }
+function thanks(){
+  for(let i=0;i<30;i++){
+    let p=document.createElement('div');
+    p.className='popupLove';
+    p.innerHTML='AAAAAAAWWWWW❤️ n e^ol !💖💖';
+    p.style.left=Math.random()*100+'%';
+    p.style.top=Math.random()*100+'%';
+    document.body.appendChild(p);
+    setTimeout(()=>p.remove(),3000);
+  }
+  hearts();
+}
+
 </script>
 
 </body>
